@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Majapahit — Kejayaan Abadi Nusantara</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Josefin+Sans:wght@200;300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Uncial Antiqua', 'serif'],
+            heading: ['Cormorant Garamond', 'serif'],
+            body: ['Josefin Sans', 'sans-serif'],
+          },
+          colors: {
+            gold: { 50:'#fffbeb', 100:'#fef3c7', 200:'#fde68a', 300:'#fcd34d', 400:'#fbbf24', 500:'#f59e0b', 600:'#d97706', 700:'#b45309', 800:'#92400e', 900:'#78350f' },
+            stone: { 900:'#1c1917', 800:'#292524', 700:'#44403c', 600:'#57534e', 500:'#78716c' },
+          },
+          backgroundImage: {
+            'batik': "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d97706' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",
+          },
+          keyframes: {
+            shimmer: { '0%,100%': { opacity: '0.6' }, '50%': { opacity: '1' } },
+            rise: { from: { opacity:'0', transform:'translateY(30px)' }, to: { opacity:'1', transform:'translateY(0)' } },
+            flicker: { '0%,100%': { textShadow:'0 0 8px #fbbf24, 0 0 20px #f59e0b' }, '50%': { textShadow:'0 0 4px #fbbf24, 0 0 10px #f59e0b' } },
+            borderPulse: { '0%,100%': { boxShadow:'0 0 0 0 rgba(251,191,36,0.4)' }, '50%': { boxShadow:'0 0 0 8px rgba(251,191,36,0)' } },
+          },
+          animation: {
+            shimmer: 'shimmer 3s ease-in-out infinite',
+            rise: 'rise 1.2s ease-out forwards',
+            flicker: 'flicker 4s ease-in-out infinite',
+            borderPulse: 'borderPulse 2.5s ease-in-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-stone-900 text-amber-50 font-body antialiased">
+
+<!-- ═══════════════════════ NAVBAR ═══════════════════════ -->
+<nav id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-500">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-20">
+    <a href="#hero" class="flex items-center gap-3 group">
+      <div class="w-10 h-10 rounded-full border-2 border-amber-400 flex items-center justify-center group-hover:bg-amber-400 transition-all duration-300">
+        <i class="fas fa-crown text-amber-400 group-hover:text-stone-900 text-sm transition-colors duration-300"></i>
+      </div>
+      <span class="font-display text-amber-400 text-lg tracking-widest">MAJAPAHIT</span>
+    </a>
+    <div class="hidden md:flex gap-10 font-body font-300 tracking-widest text-xs uppercase">
+      <a href="#sejarah" class="text-amber-200 hover:text-amber-400 transition-colors duration-300">Sejarah</a>
+      <a href="#pahlawan" class="text-amber-200 hover:text-amber-400 transition-colors duration-300">Pahlawan</a>
+      <a href="#warisan" class="text-amber-200 hover:text-amber-400 transition-colors duration-300">Warisan</a>
+      <a href="#daftar" class="text-amber-200 hover:text-amber-400 transition-colors duration-300">Daftar</a>
+    </div>
+    <button id="mobileBtn" class="md:hidden text-amber-400">
+      <i class="fas fa-bars text-xl"></i>
+    </button>
+  </div>
+  <!-- mobile menu -->
+  <div id="mobileMenu" class="hidden md:hidden bg-stone-900 border-t border-amber-900/50 px-6 py-4 flex flex-col gap-4 font-body tracking-widest text-xs uppercase">
+    <a href="#sejarah" class="text-amber-200 hover:text-amber-400 transition-colors" onclick="closeMobile()">Sejarah</a>
+    <a href="#pahlawan" class="text-amber-200 hover:text-amber-400 transition-colors" onclick="closeMobile()">Pahlawan</a>
+    <a href="#warisan" class="text-amber-200 hover:text-amber-400 transition-colors" onclick="closeMobile()">Warisan</a>
+    <a href="#daftar" class="text-amber-200 hover:text-amber-400 transition-colors" onclick="closeMobile()">Daftar</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<section id="hero" class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-batik">
+  <!-- Layered radial glow -->
+  <div class="absolute inset-0 bg-gradient-to-b from-stone-900 via-stone-900/90 to-stone-900"></div>
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full" style="background:radial-gradient(circle, rgba(180,83,9,0.15) 0%, transparent 70%)"></div>
+  <!-- Decorative top ornament -->
+  <div class="absolute top-24 left-1/2 -translate-x-1/2 flex items-center gap-4 opacity-30">
+    <div class="h-px w-32 bg-gradient-to-r from-transparent to-amber-400"></div>
+    <i class="fas fa-diamond text-amber-400 text-xs"></i>
+    <div class="h-px w-32 bg-gradient-to-l from-transparent to-amber-400"></div>
+  </div>
+
+  <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
+    <p class="font-body tracking-[0.4em] text-amber-500 text-xs uppercase mb-8 animate-shimmer">Kerajaan Agung Nusantara · Est. 1293 M</p>
+    <h1 class="font-display text-7xl md:text-[9rem] lg:text-[11rem] leading-none text-amber-400 animate-flicker drop-shadow-2xl mb-6">
+      MAJAPAHIT
+    </h1>
+    <div class="flex items-center justify-center gap-6 mb-8">
+      <div class="h-px flex-1 max-w-xs bg-gradient-to-r from-transparent via-amber-600 to-amber-400"></div>
+      <i class="fas fa-sun text-amber-400 text-sm"></i>
+      <div class="h-px flex-1 max-w-xs bg-gradient-to-l from-transparent via-amber-600 to-amber-400"></div>
+    </div>
+    <p class="font-heading italic text-xl md:text-2xl text-amber-100/70 leading-relaxed max-w-2xl mx-auto mb-14">
+      "Dari ujung barat hingga timur, dari utara hingga selatan — semua tunduk di bawah panji kuning keemasan Majapahit."
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="#sejarah" class="group px-10 py-4 bg-amber-600 hover:bg-amber-500 text-stone-900 font-body font-600 tracking-widest text-xs uppercase transition-all duration-300 hover:shadow-lg hover:shadow-amber-500/40 hover:-translate-y-1">
+        <i class="fas fa-scroll mr-2"></i>Jelajahi Sejarah
+      </a>
+      <a href="#daftar" class="px-10 py-4 border border-amber-600 hover:border-amber-400 text-amber-400 font-body tracking-widest text-xs uppercase transition-all duration-300 hover:bg-amber-400/10 hover:-translate-y-1">
+        <i class="fas fa-feather mr-2"></i>Bergabung
+      </a>
+    </div>
+  </div>
+
+  <!-- Stats band -->
+  <div class="absolute bottom-0 inset-x-0 border-t border-amber-900/40 bg-stone-900/80 backdrop-blur-sm">
+    <div class="max-w-5xl mx-auto px-6 py-6 grid grid-cols-3 divide-x divide-amber-900/40">
+      <div class="text-center px-4">
+        <div class="font-display text-3xl text-amber-400">582</div>
+        <div class="font-body text-xs tracking-widest uppercase text-amber-600 mt-1">Kapal Perang</div>
+      </div>
+      <div class="text-center px-4">
+        <div class="font-display text-3xl text-amber-400">1.2M</div>
+        <div class="font-body text-xs tracking-widest uppercase text-amber-600 mt-1">Prajurit</div>
+      </div>
+      <div class="text-center px-4">
+        <div class="font-display text-3xl text-amber-400">98%</div>
+        <div class="font-body text-xs tracking-widest uppercase text-amber-600 mt-1">Penguasaan Laut</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ SEJARAH ═══════════════════════ -->
+<section id="sejarah" class="py-28 bg-batik relative">
+  <div class="absolute inset-0 bg-gradient-to-b from-stone-900 via-stone-800/95 to-stone-900"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-6">
+    <div class="text-center mb-20">
+      <p class="font-body text-xs tracking-[0.4em] uppercase text-amber-600 mb-4">Linimasa Agung</p>
+      <h2 class="font-display text-5xl md:text-7xl text-amber-400 mb-4">Sejarah Kejayaan</h2>
+      <div class="w-20 h-px bg-amber-600 mx-auto"></div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="relative">
+      <div class="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-amber-600 to-transparent"></div>
+      <div class="space-y-20">
+
+        <!-- Item 1 -->
+        <div class="reveal grid md:grid-cols-2 gap-8 items-center">
+          <div class="md:text-right space-y-3 pr-8">
+            <span class="font-body text-xs tracking-widest uppercase text-amber-600">1293 M</span>
+            <h3 class="font-heading text-3xl font-600 text-amber-300">Berdirinya Kerajaan</h3>
+            <p class="text-amber-100/60 font-heading text-lg leading-relaxed">Raden Wijaya mendirikan Majapahit setelah membalas dendam kepada Jayakatwang yang menggulingkan Singhasari. Dengan bantuan pasukan Mongol yang kemudian diusir kembali.</p>
+          </div>
+          <div class="relative pl-8">
+            <div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-amber-400 border-4 border-stone-900 shadow-lg shadow-amber-400/50 animate-borderPulse"></div>
+            <div class="bg-stone-800/60 border border-amber-900/40 rounded p-6 hover:border-amber-600/60 transition-all duration-500 hover:bg-stone-800/80">
+              <i class="fas fa-chess-king text-4xl text-amber-500 mb-4 block"></i>
+              <div class="font-heading text-5xl font-300 text-amber-400">1293</div>
+              <div class="text-amber-600 font-body text-xs tracking-widest mt-1">Tahun Berdiri</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="reveal grid md:grid-cols-2 gap-8 items-center">
+          <div class="md:order-2 space-y-3 pl-8">
+            <span class="font-body text-xs tracking-widest uppercase text-amber-600">1334 M</span>
+            <h3 class="font-heading text-3xl font-600 text-amber-300">Sumpah Palapa</h3>
+            <p class="text-amber-100/60 font-heading text-lg leading-relaxed">Gajah Mada bersumpah tak akan menikmati rempah-rempah (palapa) hingga seluruh Nusantara bersatu di bawah panji Majapahit. Sumpah yang mengubah sejarah Asia Tenggara.</p>
+          </div>
+          <div class="relative pr-8 md:order-1 md:text-right">
+            <div class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-4 h-4 rounded-full bg-amber-400 border-4 border-stone-900 shadow-lg shadow-amber-400/50 animate-borderPulse"></div>
+            <div class="bg-stone-800/60 border border-amber-900/40 rounded p-6 hover:border-amber-600/60 transition-all duration-500 hover:bg-stone-800/80">
+              <i class="fas fa-fist-raised text-4xl text-amber-500 mb-4 block md:ml-auto w-fit"></i>
+              <div class="font-heading text-5xl font-300 text-amber-400">Palapa</div>
+              <div class="text-amber-600 font-body text-xs tracking-widest mt-1">Sumpah Mahapatih</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="reveal grid md:grid-cols-2 gap-8 items-center">
+          <div class="md:text-right space-y-3 pr-8">
+            <span class="font-body text-xs tracking-widest uppercase text-amber-600">1350–1389 M</span>
+            <h3 class="font-heading text-3xl font-600 text-amber-300">Era Keemasan</h3>
+            <p class="text-amber-100/60 font-heading text-lg leading-relaxed">Di bawah Hayam Wuruk dan Gajah Mada, Majapahit mencapai puncaknya: 98 wilayah taklukan, armada 582 kapal, dan pengaruh hingga Filipina dan Sri Lanka.</p>
+          </div>
+          <div class="relative pl-8">
+            <div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-amber-400 border-4 border-stone-900 shadow-lg shadow-amber-400/50 animate-borderPulse"></div>
+            <div class="bg-stone-800/60 border border-amber-900/40 rounded p-6 hover:border-amber-600/60 transition-all duration-500 hover:bg-stone-800/80">
+              <i class="fas fa-star text-4xl text-amber-500 mb-4 block"></i>
+              <div class="font-heading text-5xl font-300 text-amber-400">98</div>
+              <div class="text-amber-600 font-body text-xs tracking-widest mt-1">Wilayah Taklukan</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ PAHLAWAN ═══════════════════════ -->
+<section id="pahlawan" class="py-28 bg-stone-900 bg-batik">
+  <div class="absolute inset-0 bg-stone-900/95"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-6">
+    <div class="text-center mb-20">
+      <p class="font-body text-xs tracking-[0.4em] uppercase text-amber-600 mb-4">Tokoh Bersejarah</p>
+      <h2 class="font-display text-5xl md:text-7xl text-amber-400 mb-4">Pahlawan Legendaris</h2>
+      <div class="w-20 h-px bg-amber-600 mx-auto"></div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Gajah Mada -->
+      <div class="reveal group border border-amber-900/40 hover:border-amber-500/70 bg-stone-800/40 hover:bg-stone-800/70 transition-all duration-500 cursor-pointer relative overflow-hidden" onclick="openModal('gajah-mada')">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-amber-900/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        <div class="p-10 text-center relative z-10">
+          <div class="w-24 h-24 mx-auto mb-6 rounded-full border-2 border-amber-600 flex items-center justify-center bg-stone-900 group-hover:border-amber-400 transition-all duration-300 group-hover:shadow-lg group-hover:shadow-amber-500/30">
+            <i class="fas fa-shield-alt text-3xl text-amber-500 group-hover:text-amber-400"></i>
+          </div>
+          <h3 class="font-heading text-3xl font-600 text-amber-300 mb-2">Gajah Mada</h3>
+          <p class="font-body text-xs tracking-widest uppercase text-amber-600 mb-5">Mahapatih Agung</p>
+          <p class="font-heading italic text-amber-100/50 leading-relaxed mb-6">"Lamun huwus kalah Nusantara isun amukti palapa…"</p>
+          <div class="flex justify-center gap-6 border-t border-amber-900/40 pt-6">
+            <div class="text-center">
+              <div class="font-heading text-2xl text-amber-400">98</div>
+              <div class="text-xs text-amber-700 tracking-wider">Kemenangan</div>
+            </div>
+            <div class="w-px bg-amber-900/40"></div>
+            <div class="text-center">
+              <div class="font-heading text-2xl text-amber-400">29</div>
+              <div class="text-xs text-amber-700 tracking-wider">Tahun Jabatan</div>
+            </div>
+          </div>
+        </div>
+        <div class="px-10 pb-6 relative z-10">
+          <button class="w-full py-2.5 border border-amber-700 hover:bg-amber-600 hover:border-amber-600 text-amber-400 hover:text-stone-900 font-body text-xs tracking-widest uppercase transition-all duration-300">
+            Selengkapnya <i class="fas fa-arrow-right ml-2"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hayam Wuruk -->
+      <div class="reveal group border border-amber-900/40 hover:border-amber-500/70 bg-stone-800/40 hover:bg-stone-800/70 transition-all duration-500 cursor-pointer relative overflow-hidden" onclick="openModal('hayam-wuruk')">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-amber-900/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        <div class="p-10 text-center relative z-10">
+          <div class="w-24 h-24 mx-auto mb-6 rounded-full border-2 border-amber-600 flex items-center justify-center bg-stone-900 group-hover:border-amber-400 transition-all duration-300 group-hover:shadow-lg group-hover:shadow-amber-500/30">
+            <i class="fas fa-crown text-3xl text-amber-500 group-hover:text-amber-400"></i>
+          </div>
+          <h3 class="font-heading text-3xl font-600 text-amber-300 mb-2">Hayam Wuruk</h3>
+          <p class="font-body text-xs tracking-widest uppercase text-amber-600 mb-5">Raja Majapahit IV</p>
+          <p class="font-heading italic text-amber-100/50 leading-relaxed mb-6">"Pemimpin yang adil adalah raja sejati segala zaman."</p>
+          <div class="flex justify-center gap-6 border-t border-amber-900/40 pt-6">
+            <div class="text-center">
+              <div class="font-heading text-2xl text-amber-400">1350</div>
+              <div class="text-xs text-amber-700 tracking-wider">Mulai Berkuasa</div>
+            </div>
+            <div class="w-px bg-amber-900/40"></div>
+            <div class="text-center">
+              <div class="font-heading text-2xl text-amber-400">39</div>
+              <div class="text-xs text-amber-700 tracking-wider">Tahun Memerintah</div>
+            </div>
+          </div>
+        </div>
+        <div class="px-10 pb-6 relative z-10">
+          <button class="w-full py-2.5 border border-amber-700 hover:bg-amber-600 hover:border-amber-600 text-amber-400 hover:text-stone-900 font-body text-xs tracking-widest uppercase transition-all duration-300">
+            Selengkapnya <i class="fas fa-arrow-right ml-2"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tribhuwana -->
+      <div class="reveal group border border-amber-900/40 hover:border-amber-500/70 bg-stone-800/40 hover:bg-stone-800/70 transition-all duration-500 cursor-pointer relative overflow-hidden" onclick="openModal('tribhuwana')">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-amber-900/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+        <div class="p-10 text-center relative z-10">
+          <div class="w-24 h-24 mx-auto mb-6 rounded-full border-2 border-amber-600 flex items-center justify-center bg-stone-900 group-hover:border-amber-400 transition-all duration-300 group-hover:shadow-lg group-hover:shadow-amber-500/30">
+            <i class="fas fa-feather-alt text-3xl text-amber-500 group-hover:text-amber-400"></i>
+          </div>
+          <h3 class="font-heading text-3xl font-600 text-amber-300 mb-2">Tribhuwana</h3>
+          <p class="font-body text-xs tracking-widest uppercase text-amber-600 mb-5">Ratu Wacana</p>
+          <p class="font-heading italic text-amber-100/50 leading-relaxed mb-6">"Kebijaksanaan seorang wanita adalah kekuatan sejati kerajaan."</p>
+          <div class="flex justify-center gap-6 border-t border-amber-900/40 pt-6">
+            <div class="text-center">
+              <div class="font-heading text-2xl text-amber-400">1328</div>
+              <div class="text-xs text-amber-700 tracking-wider">Mulai Berkuasa</div>
+            </div>
+            <div class="w-px bg-amber-900/40"></div>
+            <div class="text-center">
+              <div class="font-heading text-2xl text-amber-400">22</div>
+              <div class="text-xs text-amber-700 tracking-wider">Tahun Memerintah</div>
+            </div>
+          </div>
+        </div>
+        <div class="px-10 pb-6 relative z-10">
+          <button class="w-full py-2.5 border border-amber-700 hover:bg-amber-600 hover:border-amber-600 text-amber-400 hover:text-stone-900 font-body text-xs tracking-widest uppercase transition-all duration-300">
+            Selengkapnya <i class="fas fa-arrow-right ml-2"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ WARISAN ═══════════════════════ -->
+<section id="warisan" class="py-28 bg-batik relative">
+  <div class="absolute inset-0 bg-gradient-to-b from-stone-900 via-stone-800/95 to-stone-900"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-6">
+    <div class="text-center mb-20">
+      <p class="font-body text-xs tracking-[0.4em] uppercase text-amber-600 mb-4">Untuk Generasi</p>
+      <h2 class="font-display text-5xl md:text-7xl text-amber-400 mb-4">Warisan Abadi</h2>
+      <div class="w-20 h-px bg-amber-600 mx-auto"></div>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="reveal group border border-amber-900/40 hover:border-amber-600/50 p-8 transition-all duration-500 hover:bg-stone-800/50 hover:-translate-y-2">
+        <i class="fas fa-landmark text-amber-600 text-2xl mb-5 block group-hover:text-amber-400 transition-colors"></i>
+        <h3 class="font-heading text-2xl font-600 text-amber-300 mb-3">Candi-Candi Megah</h3>
+        <p class="font-heading text-amber-100/50 leading-relaxed">Candi Penataran, Candi Tikus, dan situs Trowulan menjadi bukti nyata arsitektur batu andesit nan agung yang berdiri melampaui zaman.</p>
+      </div>
+      <div class="reveal group border border-amber-900/40 hover:border-amber-600/50 p-8 transition-all duration-500 hover:bg-stone-800/50 hover:-translate-y-2">
+        <i class="fas fa-book-open text-amber-600 text-2xl mb-5 block group-hover:text-amber-400 transition-colors"></i>
+        <h3 class="font-heading text-2xl font-600 text-amber-300 mb-3">Nagarakretagama</h3>
+        <p class="font-heading text-amber-100/50 leading-relaxed">Karya agung Mpu Prapanca (1365) — naskah kuno yang mendokumentasikan kejayaan, wilayah, dan budaya Majapahit secara menyeluruh.</p>
+      </div>
+      <div class="reveal group border border-amber-900/40 hover:border-amber-600/50 p-8 transition-all duration-500 hover:bg-stone-800/50 hover:-translate-y-2">
+        <i class="fas fa-anchor text-amber-600 text-2xl mb-5 block group-hover:text-amber-400 transition-colors"></i>
+        <h3 class="font-heading text-2xl font-600 text-amber-300 mb-3">Armada Maritim</h3>
+        <p class="font-heading text-amber-100/50 leading-relaxed">Teknologi perkapalan jong Jawa menjadi fondasi perdagangan maritim Asia Tenggara selama berabad-abad setelah kerajaan runtuh.</p>
+      </div>
+      <div class="reveal group border border-amber-900/40 hover:border-amber-600/50 p-8 transition-all duration-500 hover:bg-stone-800/50 hover:-translate-y-2">
+        <i class="fas fa-globe-asia text-amber-600 text-2xl mb-5 block group-hover:text-amber-400 transition-colors"></i>
+        <h3 class="font-heading text-2xl font-600 text-amber-300 mb-3">Pengaruh Regional</h3>
+        <p class="font-heading text-amber-100/50 leading-relaxed">Bahasa Melayu sebagai lingua franca, sistem hukum adat, dan tradisi seni istana Jawa menyebar ke seluruh Nusantara.</p>
+      </div>
+      <div class="reveal group border border-amber-900/40 hover:border-amber-600/50 p-8 transition-all duration-500 hover:bg-stone-800/50 hover:-translate-y-2">
+        <i class="fas fa-music text-amber-600 text-2xl mb-5 block group-hover:text-amber-400 transition-colors"></i>
+        <h3 class="font-heading text-2xl font-600 text-amber-300 mb-3">Seni & Budaya</h3>
+        <p class="font-heading text-amber-100/50 leading-relaxed">Gamelan, wayang kulit, dan seni tari berkembang di istana Majapahit, lalu menjadi warisan budaya dunia yang diakui UNESCO.</p>
+      </div>
+      <div class="reveal group border border-amber-900/40 hover:border-amber-600/50 p-8 transition-all duration-500 hover:bg-stone-800/50 hover:-translate-y-2">
+        <i class="fas fa-balance-scale text-amber-600 text-2xl mb-5 block group-hover:text-amber-400 transition-colors"></i>
+        <h3 class="font-heading text-2xl font-600 text-amber-300 mb-3">Sistem Pemerintahan</h3>
+        <p class="font-heading text-amber-100/50 leading-relaxed">Konsep Bhinneka Tunggal Ika lahir di era ini — semboyan yang kini menjadi dasar persatuan Negara Kesatuan Republik Indonesia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ FORM PENDAFTARAN ═══════════════════════ -->
+<section id="daftar" class="py-28 bg-stone-900 relative">
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <p class="font-body text-xs tracking-[0.4em] uppercase text-amber-600 mb-4">Bergabung Bersama Kami</p>
+      <h2 class="font-display text-5xl md:text-6xl text-amber-400 mb-4">Daftar Sekarang</h2>
+      <div class="w-20 h-px bg-amber-600 mx-auto mb-6"></div>
+      <p class="font-heading italic text-amber-100/50 text-lg">Jadilah bagian dari komunitas pecinta sejarah Majapahit terbesar di Nusantara</p>
+    </div>
+
+    <div class="border border-amber-900/50 bg-stone-800/30 p-10 md:p-14">
+      <!-- Form -->
+      <div id="formSection">
+        <div class="space-y-8">
+          <!-- Nama -->
+          <div>
+            <label class="block font-body text-xs tracking-widest uppercase text-amber-600 mb-3">Nama Lengkap</label>
+            <input id="inputNama" type="text" placeholder="Masukkan nama lengkap Anda"
+              class="w-full bg-stone-900 border border-amber-900/50 focus:border-amber-500 text-amber-100 placeholder-stone-600 px-5 py-4 font-heading text-lg outline-none transition-all duration-300 focus:bg-stone-900/80" />
+          </div>
+
+          <!-- Email -->
+          <div>
+            <label class="block font-body text-xs tracking-widest uppercase text-amber-600 mb-3">Alamat Email</label>
+            <input id="inputEmail" type="email" placeholder="email@contoh.com"
+              class="w-full bg-stone-900 border border-amber-900/50 focus:border-amber-500 text-amber-100 placeholder-stone-600 px-5 py-4 font-heading text-lg outline-none transition-all duration-300 focus:bg-stone-900/80" />
+          </div>
+
+          <!-- ── SELECT BIDANG ── -->
+          <div>
+            <label class="block font-body text-xs tracking-widest uppercase text-amber-600 mb-3">Bidang Minat</label>
+            <div class="relative">
+              <select id="selectBidang"
+                class="w-full appearance-none bg-stone-900 border border-amber-900/50 focus:border-amber-500 text-amber-100 px-5 py-4 font-heading text-lg outline-none transition-all duration-300 cursor-pointer">
+                <option value="" disabled selected class="text-stone-500">-- Pilih Bidang Minat --</option>
+                <option value="sejarah">📜 Sejarah & Arkeologi</option>
+                <option value="budaya">🎭 Seni & Budaya</option>
+                <option value="maritim">⚓ Maritim & Perdagangan</option>
+                <option value="arsitektur">🏛️ Arsitektur & Candi</option>
+                <option value="sastra">📖 Sastra & Filsafat</option>
+                <option value="militer">⚔️ Strategi Militer</option>
+              </select>
+              <div class="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-amber-500">
+                <i class="fas fa-chevron-down text-sm"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── SELECT PERAN ── -->
+          <div>
+            <label class="block font-body text-xs tracking-widest uppercase text-amber-600 mb-3">Peran dalam Komunitas</label>
+            <div class="relative">
+              <select id="selectPeran"
+                class="w-full appearance-none bg-stone-900 border border-amber-900/50 focus:border-amber-500 text-amber-100 px-5 py-4 font-heading text-lg outline-none transition-all duration-300 cursor-pointer">
+                <option value="" disabled selected class="text-stone-500">-- Pilih Peran --</option>
+                <option value="peneliti">🔍 Peneliti / Akademisi</option>
+                <option value="mahasiswa">🎓 Mahasiswa</option>
+                <option value="pendidik">📚 Pendidik / Guru</option>
+                <option value="penulis">✍️ Penulis / Jurnalis</option>
+                <option value="seniman">🎨 Seniman / Kreator</option>
+                <option value="umum">👤 Masyarakat Umum</option>
+              </select>
+              <div class="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-amber-500">
+                <i class="fas fa-chevron-down text-sm"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── DATE INPUT ── -->
+          <div>
+            <label class="block font-body text-xs tracking-widest uppercase text-amber-600 mb-3">Tanggal Bergabung</label>
+            <div class="relative">
+              <input id="inputTanggal" type="date"
+                class="w-full bg-stone-900 border border-amber-900/50 focus:border-amber-500 text-amber-100 px-5 py-4 font-heading text-lg outline-none transition-all duration-300 [color-scheme:dark] cursor-pointer" />
+              <div class="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-amber-500">
+                <i class="fas fa-calendar-alt text-sm"></i>
+              </div>
+            </div>
+            <p class="mt-2 font-body text-xs text-stone-500 tracking-wide">Pilih tanggal kamu ingin resmi bergabung dalam komunitas Majapahit.</p>
+          </div>
+
+          <!-- Pesan -->
+          <div>
+            <label class="block font-body text-xs tracking-widest uppercase text-amber-600 mb-3">Pesan (Opsional)</label>
+            <textarea id="inputPesan" rows="4" placeholder="Ceritakan minat Anda terhadap Majapahit…"
+              class="w-full bg-stone-900 border border-amber-900/50 focus:border-amber-500 text-amber-100 placeholder-stone-600 px-5 py-4 font-heading text-lg outline-none transition-all duration-300 resize-none focus:bg-stone-900/80"></textarea>
+          </div>
+
+          <!-- Submit -->
+          <button onclick="submitForm()"
+            class="w-full py-5 bg-amber-600 hover:bg-amber-500 text-stone-900 font-body font-600 tracking-widest text-sm uppercase transition-all duration-300 hover:shadow-xl hover:shadow-amber-500/30 hover:-translate-y-1 flex items-center justify-center gap-3">
+            <i class="fas fa-paper-plane"></i>
+            Kirim Pendaftaran
+          </button>
+        </div>
+      </div>
+
+      <!-- ═══ HASIL OUTPUT ═══ -->
+      <div id="hasilSection" class="hidden">
+        <!-- Sukses banner -->
+        <div class="flex items-center gap-4 bg-amber-600/10 border border-amber-600/40 px-6 py-4 mb-10">
+          <i class="fas fa-check-circle text-2xl text-amber-500"></i>
+          <div>
+            <div class="font-body text-xs tracking-widest uppercase text-amber-500 mb-0.5">Berhasil Terdaftar</div>
+            <div class="font-heading text-amber-200">Selamat datang di komunitas Majapahit!</div>
+          </div>
+        </div>
+
+        <!-- Data hasil -->
+        <h3 class="font-display text-2xl text-amber-400 mb-8 tracking-wider">Data Pendaftaran Anda</h3>
+
+        <div class="space-y-4" id="outputData">
+          <!-- diisi JS -->
+        </div>
+
+        <!-- Tanggal ditampilkan khusus -->
+        <div id="outputTanggalBlock" class="mt-8 border border-amber-900/50 bg-stone-900/60 p-6">
+          <div class="font-body text-xs tracking-widest uppercase text-amber-600 mb-4">
+            <i class="fas fa-calendar-days mr-2"></i>Detail Tanggal Bergabung
+          </div>
+          <div class="grid grid-cols-3 divide-x divide-amber-900/40 text-center" id="outputTanggalGrid">
+            <!-- diisi JS -->
+          </div>
+        </div>
+
+        <!-- Daftar lagi -->
+        <button onclick="resetForm()"
+          class="mt-10 w-full py-4 border border-amber-700 hover:border-amber-500 text-amber-500 hover:text-amber-400 font-body text-xs tracking-widest uppercase transition-all duration-300 hover:bg-amber-500/10">
+          <i class="fas fa-rotate-left mr-2"></i>Daftar Ulang / Edit Data
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<footer class="border-t border-amber-900/40 bg-stone-900 py-12">
+  <div class="max-w-7xl mx-auto px-6 text-center">
+    <div class="font-display text-3xl text-amber-400 mb-3">MAJAPAHIT</div>
+    <p class="font-body text-xs tracking-widest uppercase text-stone-500 mb-6">Melestarikan Kejayaan Nusantara · 1293 – Selamanya</p>
+    <div class="flex justify-center gap-6 text-stone-600">
+      <a href="#" class="hover:text-amber-400 transition-colors"><i class="fab fa-instagram text-xl"></i></a>
+      <a href="#" class="hover:text-amber-400 transition-colors"><i class="fab fa-youtube text-xl"></i></a>
+      <a href="#" class="hover:text-amber-400 transition-colors"><i class="fab fa-twitter text-xl"></i></a>
+    </div>
+    <p class="mt-8 font-body text-xs text-stone-700">© 2024 Majapahit Digital — All rights reserved</p>
+  </div>
+</footer>
+
+<!-- ═══════════════════════ MODAL ═══════════════════════ -->
+<div id="heroModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-6 bg-black/80 backdrop-blur-sm">
+  <div class="relative bg-stone-900 border border-amber-900/50 max-w-2xl w-full max-h-[90vh] overflow-y-auto p-10 md:p-14">
+    <button onclick="closeModal()" class="absolute top-6 right-6 text-stone-500 hover:text-amber-400 transition-colors">
+      <i class="fas fa-times text-xl"></i>
+    </button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+  /* ── Navbar scroll ── */
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 80) {
+      nav.classList.add('bg-stone-900/95', 'border-b', 'border-amber-900/40', 'shadow-xl', 'shadow-black/50');
+    } else {
+      nav.classList.remove('bg-stone-900/95', 'border-b', 'border-amber-900/40', 'shadow-xl', 'shadow-black/50');
+    }
+  });
+
+  /* ── Mobile menu ── */
+  document.getElementById('mobileBtn').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.toggle('hidden');
+  });
+  function closeMobile() { document.getElementById('mobileMenu').classList.add('hidden'); }
+
+  /* ── Scroll reveal ── */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('opacity-100', 'translate-y-0');
+          entry.target.classList.remove('opacity-0', 'translate-y-8');
+        }, i * 120);
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => {
+    el.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-700');
+    revealObserver.observe(el);
+  });
+
+  /* ── Modal data ── */
+  const heroData = {
+    'gajah-mada': {
+      icon: 'fa-shield-alt',
+      name: 'Gajah Mada',
+      role: 'Mahapatih Majapahit (1329–1364)',
+      quote: '"Lamun huwus kalah Nusantara isun amukti palapa, lamun kalah ring Gurun, ring Seran, Tañjung Pura…"',
+      body: `Gajah Mada adalah Mahapatih paling legendaris dalam sejarah Nusantara. Melalui Sumpah Palapa yang diucapkannya pada 1334 M, ia bertekad menyatukan seluruh kepulauan Nusantara di bawah panji Majapahit — dan ia berhasil.
+      <br><br>Dengan kecerdikan militer dan diplomatik yang luar biasa, Gajah Mada berhasil menaklukkan 98 wilayah termasuk Bali, Sunda, Melayu, hingga Maluku. Ia bukan hanya panglima perang, tetapi juga arsitek sistem pemerintahan yang memungkinkan Majapahit bertahan ratusan tahun.`,
+      stats: [
+        { val: '98', lbl: 'Wilayah Ditaklukkan' },
+        { val: '29', lbl: 'Tahun Menjabat' },
+        { val: '1334', lbl: 'Tahun Sumpah Palapa' },
+        { val: '1364', lbl: 'Tahun Wafat' },
+      ]
+    },
+    'hayam-wuruk': {
+      icon: 'fa-crown',
+      name: 'Hayam Wuruk',
+      role: 'Raja Majapahit IV (1350–1389)',
+      quote: '"Kepemimpinan yang bijak adalah sumber kemakmuran bagi seluruh rakyat."',
+      body: `Sri Rajasanagara atau Hayam Wuruk adalah raja keempat sekaligus terbesar dalam sejarah Majapahit. Di bawah kepemimpinannya bersama Mahapatih Gajah Mada, Majapahit mencapai puncak kejayaannya yang tak tertandingi.
+      <br><br>Wilayah kekuasaan Majapahit di era Hayam Wuruk membentang dari Sumatera hingga Papua, dari Semenanjung Melayu hingga kepulauan Filipina bagian selatan. Saat itulah Nagarakretagama ditulis oleh Mpu Prapanca sebagai dokumentasi kejayaan kerajaan.`,
+      stats: [
+        { val: '1350', lbl: 'Tahun Naik Takhta' },
+        { val: '98', lbl: 'Wilayah Taklukan' },
+        { val: '582', lbl: 'Kapal Perang' },
+        { val: '39', lbl: 'Tahun Memerintah' },
+      ]
+    },
+    'tribhuwana': {
+      icon: 'fa-feather-alt',
+      name: 'Tribhuwana Wijayatunggadewi',
+      role: 'Ratu Wacana (1328–1350)',
+      quote: '"Seorang pemimpin sejati memimpin dengan hati dan ketegasan sekaligus."',
+      body: `Tribhuwana Wijayatunggadewi adalah ratu ketiga Majapahit dan ibu dari Hayam Wuruk. Ia memerintah selama 22 tahun dan dikenal sebagai pemimpin yang tegas sekaligus bijaksana.
+      <br><br>Salah satu keputusan terpentingnya adalah mengangkat Gajah Mada sebagai Mahapatih pada 1334 M — keputusan yang kelak mengantarkan Majapahit ke puncak kejayaan. Di era kepemimpinannya, ekspansi wilayah mulai dilakukan secara sistematis.`,
+      stats: [
+        { val: '1328', lbl: 'Tahun Berkuasa' },
+        { val: '22', lbl: 'Tahun Memerintah' },
+        { val: '1334', lbl: 'Angkat Gajah Mada' },
+        { val: '3', lbl: 'Raja ke-' },
+      ]
+    }
+  };
+
+  function openModal(id) {
+    const d = heroData[id];
+    document.getElementById('modalContent').innerHTML = `
+      <div class="flex items-center gap-5 mb-8">
+        <div class="w-16 h-16 rounded-full border-2 border-amber-600 flex items-center justify-center bg-stone-800 shrink-0">
+          <i class="fas ${d.icon} text-2xl text-amber-500"></i>
+        </div>
+        <div>
+          <h2 class="font-display text-3xl text-amber-400 leading-tight">${d.name}</h2>
+          <p class="font-body text-xs tracking-widest uppercase text-amber-700 mt-1">${d.role}</p>
+        </div>
+      </div>
+      <blockquote class="border-l-2 border-amber-600 pl-5 mb-8">
+        <p class="font-heading italic text-amber-100/60 text-lg leading-relaxed">${d.quote}</p>
+      </blockquote>
+      <p class="font-heading text-amber-100/70 leading-relaxed mb-8">${d.body}</p>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        ${d.stats.map(s => `
+          <div class="text-center border border-amber-900/40 py-4 px-3 bg-stone-800/50">
+            <div class="font-heading text-2xl font-600 text-amber-400">${s.val}</div>
+            <div class="font-body text-xs tracking-wider text-amber-700 mt-1 uppercase">${s.lbl}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    document.getElementById('heroModal').classList.remove('hidden');
+    document.getElementById('heroModal').classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('heroModal').classList.add('hidden');
+    document.getElementById('heroModal').classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('heroModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  /* ══════════════════════════════════════
+     FORM LOGIC — submit & display output
+  ══════════════════════════════════════ */
+  const bidangLabel = {
+    sejarah: '📜 Sejarah & Arkeologi',
+    budaya: '🎭 Seni & Budaya',
+    maritim: '⚓ Maritim & Perdagangan',
+    arsitektur: '🏛️ Arsitektur & Candi',
+    sastra: '📖 Sastra & Filsafat',
+    militer: '⚔️ Strategi Militer',
+  };
+  const peranLabel = {
+    peneliti: '🔍 Peneliti / Akademisi',
+    mahasiswa: '🎓 Mahasiswa',
+    pendidik: '📚 Pendidik / Guru',
+    penulis: '✍️ Penulis / Jurnalis',
+    seniman: '🎨 Seniman / Kreator',
+    umum: '👤 Masyarakat Umum',
+  };
+
+  function submitForm() {
+    const nama    = document.getElementById('inputNama').value.trim();
+    const email   = document.getElementById('inputEmail').value.trim();
+    const bidang  = document.getElementById('selectBidang').value;
+    const peran   = document.getElementById('selectPeran').value;
+    const tanggal = document.getElementById('inputTanggal').value;
+    const pesan   = document.getElementById('inputPesan').value.trim();
+
+    if (!nama || !email || !bidang || !peran || !tanggal) {
+      alert('Mohon lengkapi semua field yang wajib diisi.');
+      return;
+    }
+
+    /* ── Process date ── */
+    const dateObj  = new Date(tanggal + 'T00:00:00');
+    const hari     = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][dateObj.getDay()];
+    const bulanArr = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+    const tgl      = dateObj.getDate();
+    const bulan    = bulanArr[dateObj.getMonth()];
+    const tahun    = dateObj.getFullYear();
+    const fullDate = `${hari}, ${tgl} ${bulan} ${tahun}`;
+
+    /* ── Render output rows ── */
+    const rows = [
+      { icon: 'fa-user',          lbl: 'Nama Lengkap',    val: nama },
+      { icon: 'fa-envelope',      lbl: 'Email',           val: email },
+      { icon: 'fa-scroll',        lbl: 'Bidang Minat',    val: bidangLabel[bidang] },
+      { icon: 'fa-id-badge',      lbl: 'Peran',           val: peranLabel[peran] },
+      { icon: 'fa-calendar-check',lbl: 'Tanggal Bergabung', val: fullDate },
+    ];
+    if (pesan) rows.push({ icon: 'fa-comment-alt', lbl: 'Pesan', val: pesan });
+
+    document.getElementById('outputData').innerHTML = rows.map(r => `
+      <div class="flex items-start gap-5 py-4 border-b border-amber-900/30 last:border-0">
+        <div class="w-9 h-9 rounded-full border border-amber-900/50 flex items-center justify-center shrink-0 mt-0.5">
+          <i class="fas ${r.icon} text-xs text-amber-600"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="font-body text-xs tracking-widest uppercase text-amber-700 mb-1">${r.lbl}</div>
+          <div class="font-heading text-lg text-amber-200 break-words">${r.val}</div>
+        </div>
+      </div>
+    `).join('');
+
+    /* ── Date detail grid ── */
+    document.getElementById('outputTanggalGrid').innerHTML = `
+      <div class="px-4 py-5">
+        <div class="font-body text-xs tracking-widest uppercase text-amber-700 mb-2">Hari</div>
+        <div class="font-heading text-2xl text-amber-400">${hari}</div>
+      </div>
+      <div class="px-4 py-5">
+        <div class="font-body text-xs tracking-widest uppercase text-amber-700 mb-2">Tanggal</div>
+        <div class="font-heading text-2xl text-amber-400">${tgl} ${bulan}</div>
+      </div>
+      <div class="px-4 py-5">
+        <div class="font-body text-xs tracking-widest uppercase text-amber-700 mb-2">Tahun</div>
+        <div class="font-heading text-2xl text-amber-400">${tahun}</div>
+      </div>
+    `;
+
+    /* ── Toggle sections ── */
+    document.getElementById('formSection').classList.add('hidden');
+    document.getElementById('hasilSection').classList.remove('hidden');
+    document.getElementById('daftar').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function resetForm() {
+    document.getElementById('inputNama').value    = '';
+    document.getElementById('inputEmail').value   = '';
+    document.getElementById('selectBidang').value = '';
+    document.getElementById('selectPeran').value  = '';
+    document.getElementById('inputTanggal').value = '';
+    document.getElementById('inputPesan').value   = '';
+    document.getElementById('formSection').classList.remove('hidden');
+    document.getElementById('hasilSection').classList.add('hidden');
+  }
+</script>
+</body>
+</html>
